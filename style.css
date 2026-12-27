@@ -58,7 +58,7 @@ section, footer { position: relative; }
 .buttons a:focus-visible { outline-color: var(--ink); border-radius: 10px; }
 .sunrise {
   position: absolute;
-  right: 7%;
+  right: calc(max(1.5rem, (100% - 70rem) / 2) + 40px);
   bottom: 125px;
   width: 150px;
   aspect-ratio: 1;
@@ -67,7 +67,15 @@ section, footer { position: relative; }
   box-shadow: 0 0 0 24px #ffe08a55, 0 0 0 52px #ffe08a2b;
   animation: rise 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
-.trend { position: absolute; right: 4%; bottom: 205px; width: min(41%, 540px); overflow: visible; }
+/* The graph's high end lines up with the right edge of the page's content */
+.trend {
+  --size: min(46vw, 640px);
+  position: absolute;
+  right: calc(max(1.5rem, (100% - 70rem) / 2) - var(--size) * 0.058);
+  bottom: 215px;
+  width: var(--size);
+  overflow: visible;
+}
 .trend circle { fill: #fff; transform-box: fill-box; transform-origin: center; animation: pop 0.4s var(--wait) ease-out both; }
 .trend path {
   fill: none;
