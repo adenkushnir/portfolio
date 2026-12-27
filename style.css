@@ -41,14 +41,56 @@ section, footer { position: relative; }
 .tile svg { width: 2rem; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .edge { display: block; width: 100%; height: clamp(50px, 8vw, 110px); margin-top: clamp(3rem, 7vw, 6rem); margin-bottom: -2px; }
 /* Morning */
-.morning { display: flex; flex-direction: column; min-height: min(100vh, 56rem); background: var(--morning); }
+.morning { position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: min(100vh, 56rem); background: var(--morning); }
 .morning nav { display: flex; flex-wrap: wrap; justify-content: flex-end; padding-block: 1.5rem; }
 .morning nav div { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
 .morning nav a { text-decoration: none; }
 .morning nav a:hover { text-decoration: underline; }
-.intro { margin-block: auto; padding-block: 3rem 1.5rem; }
-.intro .lead { max-width: 34rem; margin-top: 1.5rem; }
-.hills { display: block; width: 100%; height: clamp(150px, 26vw, 300px); margin-bottom: -2px; }
+.intro { position: relative; z-index: 2; margin-block: auto; padding-block: 1.5rem; }
+.about { max-width: 37rem; margin-top: 1.6rem; font-size: clamp(1.15rem, 1.9vw, 1.4rem); line-height: 1.5; }
+.school { margin-top: 1.4rem; font-weight: 700; }
+.buttons { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.8rem; }
+.buttons a { padding: 0.8rem 1.6rem; border: 2px solid var(--ink); border-radius: 10px; text-decoration: none; transition: transform 0.2s; }
+.buttons a:hover { transform: translateY(-3px); }
+.buttons .solid { background: var(--ink); color: #fff; }
+.solid span { display: inline-block; transition: transform 0.2s; }
+.solid:hover span { transform: translateX(5px); }
+.buttons a:focus-visible { outline-color: var(--ink); border-radius: 10px; }
+.sunrise {
+  position: absolute;
+  right: 7%;
+  bottom: 125px;
+  width: 150px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffe08a;
+  box-shadow: 0 0 0 24px #ffe08a55, 0 0 0 52px #ffe08a2b;
+  animation: rise 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.trend { position: absolute; right: 4%; bottom: 205px; width: min(41%, 540px); overflow: visible; }
+.trend circle { fill: #fff; transform-box: fill-box; transform-origin: center; animation: pop 0.4s var(--wait) ease-out both; }
+.trend path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  animation: draw 1.5s var(--wait) ease-in-out both;
+}
+.trend .sample { stroke-width: 2; opacity: 0.28; }
+/* Opening motion: the words fade in, the sun rises and the back hills sway */
+.intro > * { animation: fade-up 0.7s ease-out both; }
+.intro > :nth-child(2) { animation-delay: 0.15s; }
+.intro > :nth-child(3) { animation-delay: 0.3s; }
+.intro > :nth-child(4) { animation-delay: 0.45s; }
+.far { animation: sway 11s ease-in-out infinite alternate; }
+.near { animation: sway 15s ease-in-out infinite alternate-reverse; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } }
+@keyframes rise { from { transform: translateY(300px); } }
+@keyframes pop { from { transform: scale(0); } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes sway { from { transform: translateX(-22px); } to { transform: translateX(22px); } }
+.hills { position: relative; z-index: 1; display: block; width: 100%; height: clamp(150px, 26vw, 300px); margin-bottom: -2px; }
 /* Meadow, afternoon and sunset */
 .meadow { padding-top: clamp(2.5rem, 5vw, 4rem); background: var(--meadow); color: #fff; }
 .afternoon { padding-top: clamp(2.5rem, 5vw, 4rem); background: var(--afternoon); }
@@ -83,6 +125,13 @@ figcaption { margin-top: 0.9rem; }
 .three h3 { margin-top: 1rem; }
 footer { padding-block: 2rem 5rem; background: var(--meadow); color: #fff; }
 .links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-top: 1.25rem; font-size: 1.2rem; }
+/* Small screens: the graph goes under the words */
+@media (max-width: 1000px) {
+  .morning .intro { margin-block: 0; padding-bottom: min(52vw, 340px); }
+  .morning .hills { margin-top: auto; }
+  .trend { right: 5%; bottom: 17vw; width: min(78%, 480px); }
+  .sunrise { right: 9%; bottom: 13vw; width: 76px; box-shadow: 0 0 0 12px #ffe08a55, 0 0 0 26px #ffe08a2b; }
+}
 /* Phones: one column */
 @media (max-width: 760px) {
   .two, .three, .study { grid-template-columns: minmax(0, 1fr); }
@@ -90,11 +139,14 @@ footer { padding-block: 2rem 5rem; background: var(--meadow); color: #fff; }
   .title { align-items: flex-start; gap: 0.9rem; }
   .tile { width: 2.75rem; height: 2.75rem; border-radius: 0.7rem; }
   .tile svg { width: 1.6rem; }
-  .morning { min-height: min(92vh, 44rem); }
+  .trend { bottom: 135px; }
+  .sunrise { bottom: 95px; }
+  .morning .intro { padding-bottom: 230px; }
   .morning nav { justify-content: flex-start; }
   .morning nav div { gap: 0.3rem 1.1rem; }
   .graph { padding: 0.3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .morning * { animation: none; transition: none; }
 }
