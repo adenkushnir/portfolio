@@ -31,8 +31,25 @@ function curve_path(start, height, bend) {
   return `M${points.join("L")}`;
 }
 
-// Draw faint sample lines, the main curve, then the dots on top
+// Draw the y axis down and the x axis across, then their tick marks
+function draw_axes() {
+  add_shape("path", { class: "axis", pathLength: 1, d: "M16 40V362H571" }, 0.4);
+
+  // Five ticks along the bottom
+  for (let i = 1; i <= 5; i++) {
+    add_shape("path", { class: "axis", pathLength: 1, d: `M${16 + i * 105} 362v9` }, 1.2 + i * 0.1);
+  }
+
+  // Four ticks up the side
+  for (let i = 1; i <= 4; i++) {
+    add_shape("path", { class: "axis", pathLength: 1, d: `M16 ${362 - i * 72}h-9` }, 1.2 - i * 0.1);
+  }
+}
+
+// Draw the axes, faint sample lines and the main curve, then the dots on top
 function draw_trend() {
+  draw_axes();
+
   // Each faint line is a slightly different version of the main curve
   for (let i = 0; i < 16; i++) {
     const path = curve_path(330 + wobble(16), 250 + wobble(34), 1.75 + wobble(0.35));
