@@ -20,8 +20,8 @@
     <nav class="wrap" aria-label="Main">
       <div>
         <a href="#internships">Internships</a>
-        <a href="#red-piste">Projects</a>
         <a href="#class-work">Class work</a>
+        <a href="#red-piste">Projects</a>
         <a href="#away">Away from the laptop</a>
         <a href="Aden-Kushnir-Resume.pdf">Résumé</a>
       </div>
@@ -61,63 +61,8 @@
       </div>
       <svg class="edge" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffd27a" d="M0 80C320 10 560 20 820 66S1260 90 1440 30V110H0Z"/></svg>
     </section>
-    <!-- Afternoon: Red Piste -->
-    <section class="afternoon" id="red-piste">
-      <div class="wrap">
-        <div class="title">
-          <span class="tile" style="background: #b81d28"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L9 15M6 12l6 6M8 16l-4 4"/></svg></span>
-          <h2>Red Piste</h2>
-        </div>
-        <div class="two">
-          <p class="lead">Turning video of a fencing lunge into numbers a fencer can train with.</p>
-          <div>
-            <p>One camera finds 17 points on the body about 30 times a second. A depth camera or the fencer's height turns pixels into meters, which gives hand speed, hip speed, time and distance for every lunge. Tracking glitches are filtered out and counted, so a bad reading doesn't become a fake record.</p>
-            <p>Every session is kept, so fencers can see whether they are getting faster and what to fix next. Fencers around the US are testing it.</p>
-            <p class="tools">Python, PySide6, OpenCV, RTMPose, Kinect</p>
-            <p><a href="https://redpiste.com">Visit redpiste.com</a></p>
-          </div>
-        </div>
-        <figure>
-          <img src="images/red-piste-history.webp" width="1440" height="896" alt="Red Piste history screen: a chart of hand and hip speed rising over ten sessions, next to a list of the sessions">
-          <figcaption>Ten sessions for one fencer. The fencer is made up.</figcaption>
-        </figure>
-      </div>
-      <svg class="edge" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#f4a27c" d="M0 40C260 90 520 100 780 50S1240 10 1440 70V110H0Z"/></svg>
-    </section>
-    <!-- Sunset: the two tools behind Red Piste -->
-    <section class="sunset" id="recorder">
-      <div class="wrap">
-        <div class="title">
-          <span class="tile" style="background: #6a3f8f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4z"/></svg></span>
-          <h2>Where the ideal lunge comes from</h2>
-        </div>
-        <p class="lead narrow">To judge a lunge, you need to know what a good one looks like. So I built a way to collect that data.</p>
-        <div class="two shots">
-          <img src="images/recorder-home.webp" width="1440" height="896" loading="lazy" alt="Reference Recorder home screen with four choices: Kinect, Both cameras, Webcam and Star">
-          <div>
-            <h3>Reference Recorder</h3>
-            <p>Records good fencers with a Kinect depth camera, a webcam or both at once. In a webcam recording, each person is saved as a code, with no name, date or video.</p>
-          </div>
-        </div>
-        <figure class="viewer">
-          <img src="images/form-viewer.webp" width="1377" height="828" loading="lazy" alt="Form Viewer: stick figures of an on guard, a held lunge, a moving lunge and a fleche, each beside a long list of average angles, distances and speeds">
-          <figcaption>
-            <h3>Form Viewer</h3>
-            <p>Averages the best recordings into one figure per movement, for each weapon and for men and women. Beside each figure are the angles, distances, speeds and timing behind it, how much fencers vary, and a warning when someone is far from the rest. These fencers are made up.</p>
-          </figcaption>
-        </figure>
-      </div>
-      <div class="dusk" aria-hidden="true">
-        <div class="sun"></div>
-        <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
-          <path fill="#a8587c" d="M0 170L240 80L430 160L680 50L930 170L1160 90L1440 180V300H0Z"/>
-          <path fill="#5b3a72" d="M0 220L300 140L600 230L880 130L1180 230L1440 160V300H0Z"/>
-          <path fill="#1f2a56" d="M0 270C320 200 640 220 900 262S1280 280 1440 240V300H0Z"/>
-        </svg>
-      </div>
-    </section>
-    <!-- Night: class work -->
-    <section class="night" id="class-work">
+    <!-- Afternoon: class work -->
+    <section class="afternoon" id="class-work">
       <div class="wrap">
         <div class="title">
           <span class="tile" style="background: #1f7a62"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V9M19 20V4"/></svg></span>
@@ -162,6 +107,61 @@
           </div>
           <img class="graph" src="images/graph-genes.webp" width="1500" height="720" loading="lazy" alt="Three R graphs of the smallest p-values: 33 red points under the line for melanoma, 13 for leukemia and none for brain cancers">
         </article>
+      </div>
+      <svg class="edge" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#f4a27c" d="M0 40C260 90 520 100 780 50S1240 10 1440 70V110H0Z"/></svg>
+    </section>
+    <!-- Sunset: Red Piste -->
+    <section class="sunset" id="red-piste">
+      <div class="wrap">
+        <div class="title">
+          <span class="tile" style="background: #b81d28"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L9 15M6 12l6 6M8 16l-4 4"/></svg></span>
+          <h2>Red Piste</h2>
+        </div>
+        <div class="two">
+          <p class="lead">Turning video of a fencing lunge into numbers a fencer can train with.</p>
+          <div>
+            <p>One camera finds 17 points on the body about 30 times a second. A depth camera or the fencer's height turns pixels into meters, which gives hand speed, hip speed, time and distance for every lunge. Tracking glitches are filtered out and counted, so a bad reading doesn't become a fake record.</p>
+            <p>Every session is kept, so fencers can see whether they are getting faster and what to fix next. Fencers around the US are testing it.</p>
+            <p class="tools">Python, PySide6, OpenCV, RTMPose, Kinect</p>
+            <p><a href="https://redpiste.com">Visit redpiste.com</a></p>
+          </div>
+        </div>
+        <figure>
+          <img src="images/red-piste-history.webp" width="1440" height="896" alt="Red Piste history screen: a chart of hand and hip speed rising over ten sessions, next to a list of the sessions">
+          <figcaption>Ten sessions for one fencer. The fencer is made up.</figcaption>
+        </figure>
+      </div>
+      <div class="dusk" aria-hidden="true">
+        <div class="sun"></div>
+        <svg viewBox="0 0 1440 300" preserveAspectRatio="none">
+          <path fill="#a8587c" d="M0 170L240 80L430 160L680 50L930 170L1160 90L1440 180V300H0Z"/>
+          <path fill="#5b3a72" d="M0 220L300 140L600 230L880 130L1180 230L1440 160V300H0Z"/>
+          <path fill="#1f2a56" d="M0 270C320 200 640 220 900 262S1280 280 1440 240V300H0Z"/>
+        </svg>
+      </div>
+    </section>
+    <!-- Night: the two tools behind Red Piste -->
+    <section class="night" id="recorder">
+      <div class="wrap">
+        <div class="title">
+          <span class="tile" style="background: #6a3f8f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4z"/></svg></span>
+          <h2>Where the ideal lunge comes from</h2>
+        </div>
+        <p class="lead narrow">To judge a lunge, you need to know what a good one looks like. So I built a way to collect that data.</p>
+        <div class="two shots">
+          <img src="images/recorder-home.webp" width="1440" height="896" loading="lazy" alt="Reference Recorder home screen with four choices: Kinect, Both cameras, Webcam and Star">
+          <div>
+            <h3>Reference Recorder</h3>
+            <p>Records good fencers with a Kinect depth camera, a webcam or both at once. In a webcam recording, each person is saved as a code, with no name, date or video.</p>
+          </div>
+        </div>
+        <figure class="viewer">
+          <img src="images/form-viewer.webp" width="1377" height="828" loading="lazy" alt="Form Viewer: stick figures of an on guard, a held lunge, a moving lunge and a fleche, each beside a long list of average angles, distances and speeds">
+          <figcaption>
+            <h3>Form Viewer</h3>
+            <p>Averages the best recordings into one figure per movement, for each weapon and for men and women. Beside each figure are the angles, distances, speeds and timing behind it, how much fencers vary, and a warning when someone is far from the rest. These fencers are made up.</p>
+          </figcaption>
+        </figure>
       </div>
       <svg class="edge" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#cfe3f4" d="M0 70C300 0 600 20 860 64S1280 90 1440 34V110H0Z"/></svg>
     </section>

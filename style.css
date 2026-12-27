@@ -52,13 +52,12 @@ section, footer { position: relative; }
 /* Meadow, afternoon and sunset */
 .meadow { padding-top: clamp(2.5rem, 5vw, 4rem); background: var(--meadow); color: #fff; }
 .afternoon { padding-top: clamp(2.5rem, 5vw, 4rem); background: var(--afternoon); }
-.afternoon figure { margin-top: 3rem; }
+.two + figure { margin-top: 3rem; }
 .sunset { padding-top: clamp(2.5rem, 5vw, 4rem); background: var(--sunset); }
 .shots { align-items: center; margin-top: 2.75rem; }
-.viewer { margin-top: 3rem; }
 .viewer figcaption { max-width: 44rem; }
 figcaption { margin-top: 0.9rem; }
-.dusk { position: relative; overflow: hidden; margin-top: 1rem; }
+.dusk { position: relative; overflow: hidden; margin-top: 1rem; margin-bottom: -2px; }
 .dusk svg { position: relative; display: block; width: 100%; height: clamp(170px, 28vw, 340px); margin-bottom: -2px; }
 .sun {
   position: absolute;
