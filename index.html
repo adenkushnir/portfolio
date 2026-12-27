@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- Aden Kushnir's portfolio: one scrolling page that goes from morning to night -->
+<!-- Aden Kushnir's portfolio: one scrolling page that goes from one morning to the next -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aden Kushnir</title>
-  <meta name="description" content="Aden Kushnir studies data science at Rutgers and spent two summers in analytics at Travelers.">
+  <meta name="description" content="Aden Kushnir studies data science and economics at Rutgers and spent two summers in analytics at Travelers.">
   <link rel="canonical" href="https://adenkushnir.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,16 +18,17 @@
   <!-- Morning: name and hills -->
   <header class="morning">
     <nav class="wrap" aria-label="Main">
-      <a class="name" href="#internships">Aden Kushnir</a>
       <div>
+        <a href="#internships">Internships</a>
         <a href="#red-piste">Projects</a>
         <a href="#class-work">Class work</a>
+        <a href="#away">Away from the laptop</a>
         <a href="Aden-Kushnir-Resume.pdf">Résumé</a>
       </div>
     </nav>
     <div class="wrap intro">
-      <h1>I find the story in the data.</h1>
-      <p class="lead">I'm a data science student at Rutgers, class of 2028, with two summers in analytics at Travelers.</p>
+      <h1>Aden Kushnir</h1>
+      <p class="lead">I'm a data science and economics student at Rutgers, class of 2028, with two summers in analytics at Travelers.</p>
     </div>
     <svg class="hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
       <path fill="#a5d48b" d="M0 150C220 60 420 40 640 120S1120 200 1440 70V300H0Z"/>
@@ -92,21 +93,19 @@
         </div>
         <p class="lead narrow">To judge a lunge, you need to know what a good one looks like. So I built a way to collect that data.</p>
         <div class="two shots">
-          <figure>
-            <img src="images/recorder-home.webp" width="1440" height="896" loading="lazy" alt="Reference Recorder home screen with four choices: Kinect, Both cameras, Webcam and Star">
-            <figcaption>
-              <h3>Reference Recorder</h3>
-              <p>Records good fencers with a Kinect depth camera, a webcam or both at once. In a webcam recording, each person is saved as a code, with no name, date or video.</p>
-            </figcaption>
-          </figure>
-          <figure>
-            <img src="images/form-viewer-lunge.webp" width="680" height="425" loading="lazy" alt="Form Viewer panel: a stick figure holding a lunge, with its joint angles listed beside it">
-            <figcaption>
-              <h3>Form Viewer</h3>
-              <p>Averages the best recordings into one on guard, one lunge and one fleche, for each weapon and for men and women. Shown here with made-up numbers.</p>
-            </figcaption>
-          </figure>
+          <img src="images/recorder-home.webp" width="1440" height="896" loading="lazy" alt="Reference Recorder home screen with four choices: Kinect, Both cameras, Webcam and Star">
+          <div>
+            <h3>Reference Recorder</h3>
+            <p>Records good fencers with a Kinect depth camera, a webcam or both at once. In a webcam recording, each person is saved as a code, with no name, date or video.</p>
+          </div>
         </div>
+        <figure class="viewer">
+          <img src="images/form-viewer.webp" width="1377" height="828" loading="lazy" alt="Form Viewer: stick figures of an on guard, a held lunge, a moving lunge and a fleche, each beside a long list of average angles, distances and speeds">
+          <figcaption>
+            <h3>Form Viewer</h3>
+            <p>Averages the best recordings into one figure per movement, for each weapon and for men and women. Beside each figure are the angles, distances, speeds and timing behind it, how much fencers vary, and a warning when someone is far from the rest. These fencers are made up.</p>
+          </figcaption>
+        </figure>
       </div>
       <div class="dusk" aria-hidden="true">
         <div class="sun"></div>
@@ -122,66 +121,88 @@
       <div class="wrap">
         <div class="title">
           <span class="tile" style="background: #1f7a62"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V9M19 20V4"/></svg></span>
-          <h2>Three questions from Statistical Inference</h2>
+          <h2>Class work</h2>
         </div>
+        <div class="courses">
+          <h3>Relevant coursework</h3>
+          <ul>
+            <li>Statistical Inference for Data Science</li>
+            <li>Data Management for Data Science</li>
+            <li>Microeconomics</li>
+            <li>Macroeconomics</li>
+            <li>Writing for Business</li>
+          </ul>
+        </div>
+        <p class="lead narrow">Three questions I answered in Statistical Inference, with the graphs from R.</p>
         <article class="study">
           <div>
             <h3>Are billion-dollar storms really more common?</h3>
             <p>Yes. The US had about 1 severe storm a year that cost over a billion dollars in the 1980s, and 19 a year from 2023 to 2025.</p>
-            <p>I refitted the trend to 1,000 random resamples of the years. The upward curve held, so the growth is speeding up and isn't just noise.</p>
+            <p>Each red line is the trend from one of 1,000 random resamples of the years. The upward curve held, so the growth is speeding up and isn't just noise.</p>
             <p class="tools">R, bootstrap smoothing, NOAA data</p>
           </div>
-          <figure>
-            <svg id="storms" viewBox="0 0 560 290" role="img" aria-label="Bar chart of billion-dollar severe storms per year in the US, from 0 in 1980 to 21 in 2025"></svg>
-            <figcaption>Billion-dollar severe storms in the US each year</figcaption>
-          </figure>
+          <img class="graph" src="images/graph-storms.webp" width="1400" height="900" loading="lazy" alt="R graph of severe storms per year from 1980 to 2025, with 1,000 red trend lines curving up from about 1 to about 19">
         </article>
         <article class="study">
           <div>
             <h3>Does one division's pay formula work in another?</h3>
             <p>Not well. I modeled baseball salaries from player statistics in four divisions, then used each model to predict the other three. Each one did best at home.</p>
-            <p>Home runs show why: they push pay up in the National League West model and down in the American League East one.</p>
+            <p>The National League West model fits its own players well, with a correlation of 0.77. In the National League East it drops to 0.15.</p>
             <p class="tools">R, LARS, linear regression</p>
           </div>
-          <div class="scroll">
-            <table>
-              <caption>Correlation between predicted and real salary (1 is perfect)</caption>
-              <thead><tr><td></td><th scope="col">AL East</th><th scope="col">AL West</th><th scope="col">NL East</th><th scope="col">NL West</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">AL East model</th><td class="home">0.89</td><td>0.60</td><td>0.55</td><td>0.51</td></tr>
-                <tr><th scope="row">AL West model</th><td>0.74</td><td class="home">0.79</td><td>0.58</td><td>0.57</td></tr>
-                <tr><th scope="row">NL East model</th><td>0.68</td><td>0.64</td><td class="home">0.68</td><td>0.53</td></tr>
-                <tr><th scope="row">NL West model</th><td>0.46</td><td>0.56</td><td>0.15</td><td class="home">0.77</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <img class="graph" src="images/graph-baseball.webp" width="1400" height="760" loading="lazy" alt="Two R scatterplots of predicted and real salary: points follow the line for the model's own division and scatter widely for NL East">
         </article>
         <article class="study">
           <div>
             <h3>Which of 6,830 genes stand out in a cancer?</h3>
             <p>Test that many genes and hundreds will look special by luck. I used a strict false discovery rate to keep the flukes down to about 1 in 5.</p>
-            <p>Melanoma had 41 genes that stood out and leukemia had 25, with none in common. Brain and nervous system cancers had none, but with only 5 samples that may just mean too little data.</p>
-            <p class="tools">R, t-tests, false discovery rate, NCI60 data</p>
+            <p>Melanoma had 38 genes that stood out (33 higher, 5 lower) and leukemia had 16 (3 higher, 13 lower), with none in common. Brain cancers had none, but with only 5 samples that may just mean too little data.</p>
+            <p class="tools">R, one-sided t-tests, false discovery rate, NCI60 data</p>
           </div>
-          <div class="genes" id="genes"></div>
+          <img class="graph" src="images/graph-genes.webp" width="1500" height="720" loading="lazy" alt="Three R graphs of the smallest p-values: 33 red points under the line for melanoma, 13 for leukemia and none for brain cancers">
         </article>
       </div>
-      <svg class="edge" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#111a3b" d="M0 70C300 0 600 20 860 64S1280 90 1440 34V110H0Z"/></svg>
+      <svg class="edge" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#cfe3f4" d="M0 70C300 0 600 20 860 64S1280 90 1440 34V110H0Z"/></svg>
+    </section>
+    <!-- Next morning: away from the laptop -->
+    <section class="dawn" id="away">
+      <div class="wrap">
+        <h2>Away from the laptop</h2>
+        <div class="three">
+          <article>
+            <span class="tile" style="background: #1f6fb2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h13l-3 4 3 4H5"/></svg></span>
+            <h3>I help run a club</h3>
+            <p>I'm vice president of Rutgers Club Fencing, which has 60 members. We organize tournaments, travel, recruiting and fundraisers, and I built the spreadsheet that tracks the budget.</p>
+          </article>
+          <article>
+            <span class="tile" style="background: #356f28"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20c0-4 3-6 6-6s6 2 6 6M10 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6M18 8v6M15 11h6"/></svg></span>
+            <h3>I coach</h3>
+            <p>I've coached at Renaissance Fencing Club since 2022 and at Rutgers since 2024. I write training plans, run practices and camps, and help new fencers find their feet.</p>
+          </article>
+          <article>
+            <span class="tile" style="background: #b81d28"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L9 15M6 12l6 6M8 16l-4 4"/></svg></span>
+            <h3>I referee</h3>
+            <p>I've refereed foil since 2020, at local and regional competitions and at every skill level.</p>
+          </article>
+        </div>
+      </div>
+      <svg class="hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#a5d48b" d="M0 90C240 170 520 190 800 110S1220 40 1440 120V300H0Z"/>
+        <path fill="#6fb74e" d="M0 170C300 220 560 220 840 160S1260 120 1440 190V300H0Z"/>
+        <path fill="#356f28" d="M0 240C320 270 640 260 900 220S1280 210 1440 250V300H0Z"/>
+      </svg>
     </section>
   </main>
-  <!-- Late night: contact -->
-  <footer class="late" id="contact">
-    <div class="wrap two">
-      <div>
-        <h2>Say hello</h2>
-        <p class="links">
-          <a href="mailto:adenkushnir@gmail.com">adenkushnir@gmail.com</a>
-          <a href="https://github.com/adenkushnir">GitHub</a>
-          <!-- LinkedIn goes here -->
-          <a href="Aden-Kushnir-Resume.pdf">Résumé (PDF)</a>
-        </p>
-      </div>
-      <p>Away from the laptop, I'm vice president and a coach at Rutgers Club Fencing, which has 60 members. I also coach at Renaissance Fencing Club and have refereed foil since 2020.</p>
+  <!-- Back on the meadow: contact -->
+  <footer id="contact">
+    <div class="wrap">
+      <h2>Say hello</h2>
+      <p class="links">
+        <a href="mailto:adenkushnir@gmail.com">adenkushnir@gmail.com</a>
+        <a href="https://github.com/adenkushnir">GitHub</a>
+        <!-- LinkedIn goes here -->
+        <a href="Aden-Kushnir-Resume.pdf">Résumé (PDF)</a>
+      </p>
     </div>
   </footer>
   <script src="script.js"></script>

@@ -1,4 +1,4 @@
-/* The look of the portfolio: sky and hill colors from morning to night */
+/* The look of the portfolio: sky and hill colors from one morning to the next */
 :root {
   --ink: #0c2f4a;
   --morning: #8fc9ee;
@@ -6,20 +6,19 @@
   --afternoon: #ffd27a;
   --sunset: #f4a27c;
   --night: #1f2a56;
-  --late: #111a3b;
-  --gold: #f2b52c;
+  --dawn: #cfe3f4;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--late);
+  background: var(--meadow);
   color: var(--ink);
   font: 400 1.0625rem/1.6 "Nunito Sans", "Segoe UI", sans-serif;
 }
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { font-weight: 800; text-wrap: balance; }
-h1 { max-width: 15ch; font-size: clamp(2.75rem, 8vw, 6rem); line-height: 1; letter-spacing: -0.025em; }
+h1 { font-size: clamp(2.75rem, 8vw, 6rem); line-height: 1; letter-spacing: -0.025em; }
 h2 { font-size: clamp(1.9rem, 4.2vw, 3.1rem); line-height: 1.08; letter-spacing: -0.015em; }
 h3 { font-size: 1.4rem; line-height: 1.25; }
 p + p, h3 + p { margin-top: 0.8rem; }
@@ -43,8 +42,8 @@ section, footer { position: relative; }
 .edge { display: block; width: 100%; height: clamp(50px, 8vw, 110px); margin-top: clamp(3rem, 7vw, 6rem); margin-bottom: -2px; }
 /* Morning */
 .morning { display: flex; flex-direction: column; min-height: min(100vh, 56rem); background: var(--morning); }
-.morning nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem; padding-block: 1.5rem; }
-.morning nav div { display: flex; gap: 1.5rem; }
+.morning nav { display: flex; flex-wrap: wrap; justify-content: flex-end; padding-block: 1.5rem; }
+.morning nav div { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; }
 .morning nav a { text-decoration: none; }
 .morning nav a:hover { text-decoration: underline; }
 .intro { margin-block: auto; padding-block: 3rem 1.5rem; }
@@ -55,8 +54,9 @@ section, footer { position: relative; }
 .afternoon { padding-top: clamp(2.5rem, 5vw, 4rem); background: var(--afternoon); }
 .afternoon figure { margin-top: 3rem; }
 .sunset { padding-top: clamp(2.5rem, 5vw, 4rem); background: var(--sunset); }
-.shots { margin-top: 2.75rem; }
-.shots img { aspect-ratio: 1.6; object-fit: cover; object-position: left; background: #060606; }
+.shots { align-items: center; margin-top: 2.75rem; }
+.viewer { margin-top: 3rem; }
+.viewer figcaption { max-width: 44rem; }
 figcaption { margin-top: 0.9rem; }
 .dusk { position: relative; overflow: hidden; margin-top: 1rem; }
 .dusk svg { position: relative; display: block; width: 100%; height: clamp(170px, 28vw, 340px); margin-bottom: -2px; }
@@ -74,38 +74,27 @@ figcaption { margin-top: 0.9rem; }
 .night { padding-top: clamp(2.5rem, 5vw, 4rem); background: var(--night); color: #fff; }
 .study { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem 4rem; align-items: center; }
 .study + .study { margin-top: clamp(4rem, 8vw, 6.5rem); }
-.study figcaption, caption { font-size: 0.95rem; }
-#storms { display: block; width: 100%; }
-#storms rect { fill: var(--gold); }
-#storms text { fill: #fff; font: 700 14px "Nunito Sans", "Segoe UI", sans-serif; }
-#storms line { stroke: #7f8cc0; }
-.scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: separate; border-spacing: 4px; font-variant-numeric: tabular-nums; }
-caption { caption-side: bottom; padding-top: 0.8rem; text-align: left; }
-thead th { padding-bottom: 0.3rem; font-size: 0.9rem; }
-tbody th { padding-right: 0.5rem; font-size: 0.9rem; text-align: left; white-space: nowrap; }
-tbody td { padding: 0.85rem 0.4rem; border-radius: 6px; background: #33407a; text-align: center; font-weight: 700; }
-tbody td.home { background: var(--gold); color: #2b1d00; }
-.genes { display: grid; gap: 1.6rem; }
-.genes p { font-weight: 700; }
-.dots { display: flex; flex-wrap: wrap; gap: 6px; min-height: 14px; margin-top: 0.6rem; }
-.dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); }
-/* Late night */
-.late { padding-block: 2.5rem 5rem; background: var(--late); color: #fff; }
+.courses { margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+.courses ul { display: flex; flex-wrap: wrap; gap: 0.4rem 2.25rem; margin: 0.8rem 0 0; padding: 0; list-style: none; }
+.lead + .study { margin-top: 2.75rem; }
+.graph { padding: 0.75rem; background: #fff; }
+/* Next morning and contact */
+.dawn { padding-top: clamp(2.5rem, 5vw, 4rem); background: var(--dawn); }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3rem; margin-top: 2.25rem; }
+.three h3 { margin-top: 1rem; }
+footer { padding-block: 2rem 5rem; background: var(--meadow); color: #fff; }
 .links { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; margin-top: 1.25rem; font-size: 1.2rem; }
 /* Phones: one column */
 @media (max-width: 760px) {
-  .two, .study { grid-template-columns: minmax(0, 1fr); }
+  .two, .three, .study { grid-template-columns: minmax(0, 1fr); }
   .wrap { width: calc(100% - 2.5rem); }
   .title { align-items: flex-start; gap: 0.9rem; }
   .tile { width: 2.75rem; height: 2.75rem; border-radius: 0.7rem; }
   .tile svg { width: 1.6rem; }
   .morning { min-height: min(92vh, 44rem); }
-  .morning nav div { gap: 1.1rem; }
-  table { border-spacing: 3px; }
-  thead th, tbody th { font-size: 0.8rem; }
-  tbody th { white-space: normal; }
-  tbody td { padding-inline: 0.2rem; }
+  .morning nav { justify-content: flex-start; }
+  .morning nav div { gap: 0.3rem 1.1rem; }
+  .graph { padding: 0.3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
